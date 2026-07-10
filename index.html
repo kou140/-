@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>背景画像とスムーズスクロールの統合サンプル</title>
+    <style>
+        /* --- 全体の基本設定 --- */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* ページ全体のスクロールを滑らかにする設定 */
+            scroll-behavior: smooth; 
+        }
+
+        /* --- 各セクションの共通設定 --- */
+        section {
+            height: 100vh; /* 画面いっぱいの高さ */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            /* 背景画像を一括で綺麗に整える設定 */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* スクロールしても背景を固定 */
+            background-color: #cccccc;   /* 画像読み込み前の予備色 */
+        }
+
+        /* --- セクションごとの背景画像指定 --- */
+        #section1 { 
+            background-image: url('https://dm-blog.fp.ps.easebar.com/file/698409152e52e99827c0396cpYg5NeCW03'); 
+        }
+        #section2 { 
+            background-image: url('https://dm-blog.fp.ps.easebar.com/file/698409500f4fdf889784284c4ZU9TgMR03'); 
+        }
+        #section3 { 
+            background-image: url('https://dm-blog.fp.ps.easebar.com/file/69840af0fa8630ab45a91f18LsCBzUst03'); 
+        }
+
+        /* --- 文字を読みやすくするための半透明ボックス --- */
+        .content-box {
+            background-color: rgba(255, 255, 255, 0.85); /* 白の85%透明 */
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            max-width: 500px;
+            color: #333;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* --- スクロールボタンのスタイル --- */
+        .scroll-btn {
+            margin-top: 20px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .scroll-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        /* 最後のボタンだけ色を変える（アクセント） */
+        #to-section1 {
+            background-color: #e74c3c;
+        }
+        #to-section1:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="section1">
+        <div class="content-box">
+            <h1>セクション 1</h1>
+            <p>背景画像その1。スクロールするか、下のボタンを押してください。</p>
+            <button class="scroll-btn" id="to-section2">セクション2へ進む</button>
+        </div>
+    </section>
+
+    <section id="section2">
+        <div class="content-box">
+            <h1>セクション 2</h1>
+            <p>背景画像その2。背景が固定されたまま文字だけが動くエフェクトになります。</p>
+            <button class="scroll-btn" id="to-section3">セクション3へ進む</button>
+        </div>
+    </section>
+
+    <section id="section3">
+        <div class="content-box">
+            <h1>セクション 3</h1>
+            <p>背景画像その3。ここが最後の画面です。</p>
+            <button class="scroll-btn" id="to-section1">一番上に戻る</button>
+        </div>
+    </section>
+
+    <script>
+        // ボタンの要素を取得
+        const btn1 = document.getElementById('to-section2');
+        const btn2 = document.getElementById('to-section3');
+        const btn3 = document.getElementById('to-section1');
+
+        // 移動先のセクション要素を取得
+        const section1 = document.getElementById('section1');
+        const section2 = document.getElementById('section2');
+        const section3 = document.getElementById('section3');
+
+        // クリックイベントの登録
+        btn1.addEventListener('click', () => {
+            section2.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        btn2.addEventListener('click', () => {
+            section3.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        btn3.addEventListener('click', () => {
+            section1.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
